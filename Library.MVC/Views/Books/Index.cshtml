@@ -1,0 +1,100 @@
+﻿@model IEnumerable<Library.Domain.Book>
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<h1>Books</h1>
+                        @if (User.IsInRole("Admin"))
+                        {
+<p>
+        <a asp-action="Create" class="btn btn-success">Create New Book</a>
+</p>
+                        }
+
+<form method="get" class="card card-body mb-4">
+
+    <div class="row g-3">
+
+        <!-- Search -->
+        <div class="col-md-4">
+            <input type="text"
+                   name="searchString"
+                   class="form-control"
+                   placeholder="Search by Title or Author..."
+                   value="@Context.Request.Query["searchString"]" />
+        </div>
+
+        <!-- Category Filter -->
+        <div class="col-md-2">
+            <select name="category" class="form-select">
+                <option value="">All Categories</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Non-Fiction">Non-Fiction</option>
+                <option value="Science">Science</option>
+                <option value="History">History</option>
+            </select>
+        </div>
+
+        <!-- Availability Filter -->
+        <div class="col-md-2">
+            <select name="availability" class="form-select">
+                <option value="">All</option>
+                <option value="Available">Available</option>
+                <option value="OnLoan">On Loan</option>
+            </select>
+        </div>
+
+        <!-- Sorting -->
+        <div class="col-md-2">
+            <select name="sortOrder" class="form-select">
+                <option value="">Sort</option>
+                <option value="title_asc">Title A–Z</option>
+            </select>
+        </div>
+
+        
+        <div class="col-md-1 d-grid">
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+        </div>
+
+    </div>
+
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>ISBN</th>
+            <th>Availability</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var book in Model)
+{
+    <tr>
+                <td>@book.Id</td>
+        <td>@book.Title</td>
+        <td>@book.Author</td>
+        <td>@book.Category </td>
+        <td>@book.ISBN</td>
+        <td>@(book.IsAvailable ? "Available" : "On Loan")</td>
+    @if (User.IsInRole("Admin"))
+    {
+        <td>
+                        <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-info text-white">Details</a>
+                        <a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+    }
+    </tr>
+}
+    </tbody>
+</table>

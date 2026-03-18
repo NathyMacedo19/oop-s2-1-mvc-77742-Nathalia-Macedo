@@ -1,0 +1,12 @@
+﻿@model Library.Domain.Loan
+
+<h1>Loan Details</h1>
+
+<div>
+    <p><strong>Book:</strong> @Model.Book?.Title</p>
+    <p><strong>Member:</strong> @Model.Member?.Name</p>
+    <p><strong>Loan Date:</strong> @Model.LoanDate</p>
+    <p><strong>Due Date:</strong> @Model.DueDate</p>
+</div>
+
+<a asp-action="Index">Back</a>
